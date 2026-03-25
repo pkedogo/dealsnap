@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <!--
+        Spring Boot parent handles plugin versions and dependency
+        management so we don't need to specify versions everywhere.
+    -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.2.4</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>com.dealsnap</groupId>
+    <artifactId>dealsnap</artifactId>
+    <version>1.0.0</version>
+    <name>DealSnap</name>
+    <description>AI-powered discount finder</description>
+
+    <properties>
+        <java.version>17</java.version>
+        <start-class>com.dealsnap.DealSnapApplication</start-class>
+    </properties>
+
+    <dependencies>
+
+        <!--
+            spring-boot-starter-web gives us:
+            - Embedded Tomcat server (no install needed)
+            - Spring MVC for REST controllers
+            - Jackson for JSON serialization/deserialization
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+
+        <!--
+            Lombok generates boilerplate code (getters, setters,
+            constructors) via annotations at compile time.
+            This keeps our model classes clean and readable.
+        -->
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <optional>true</optional>
+        </dependency>
+
+        <!--
+            Spring Boot test utilities — useful for later
+            when you add unit tests.
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+    </dependencies>
+
+    <build>
+        <sourceDirectory>Backend</sourceDirectory>
+        <resources>
+            <resource>
+                <directory>Frontend</directory>
+                <targetPath>static</targetPath>
+            </resource>
+        </resources>
+        <plugins>
+            <!--
+                This plugin packages everything into a single
+                executable JAR. Run with: java -jar dealsnap-1.0.0.jar
+            -->
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <mainClass>${start-class}</mainClass>
+                    <excludes>
+                        <exclude>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                        </exclude>
+                    </excludes>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>

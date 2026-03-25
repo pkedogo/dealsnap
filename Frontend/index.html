@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DealSnap — Find It Cheaper</title>
+  <link rel="stylesheet" href="/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ── Header ─────────────────────────────────────────────────── -->
+  <header class="site-header">
+    <div class="logo">Deal<span class="logo-accent">Snap</span></div>
+    <div class="location-pill" id="locationPill">
+      <div class="location-dot"></div>
+      <span id="locationText">Detecting location…</span>
+    </div>
+  </header>
+
+  <!-- ── Hero / Search ──────────────────────────────────────────── -->
+  <main>
+    <section class="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+
+      <h1 class="hero-title">FIND IT<br><em>CHEAPER.</em></h1>
+      <p class="hero-sub">
+        Search any item or snap a photo — AI hunts down the best discounts
+        from stores and online shops near you.
+      </p>
+
+      <!-- Mode switcher -->
+      <div class="mode-tabs" role="tablist">
+        <button class="mode-tab active" id="tabText"
+                role="tab" aria-selected="true"
+                onclick="switchMode('text')">
+          🔍 Search by Name
+        </button>
+        <button class="mode-tab" id="tabImage"
+                role="tab" aria-selected="false"
+                onclick="switchMode('image')">
+          📷 Snap &amp; Find
+        </button>
+      </div>
+
+      <!-- ── Text search ─────────────────────────────── -->
+      <div class="search-container">
+        <div class="text-search" id="textSearch">
+          <div class="search-input-wrap">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input
+              type="text"
+              class="search-input"
+              id="searchInput"
+              placeholder="e.g. Sony WH-1000XM5, Nike Air Max, 4K TV…"
+              aria-label="Search for an item"
+              autocomplete="off"
+            >
+          </div>
+          <button class="search-btn" id="searchBtn">Find Deals</button>
+        </div>
+
+        <!-- ── Image upload ────────────────────────────── -->
+        <div class="image-upload" id="imageUpload" aria-hidden="true">
+          <div class="drop-zone" id="dropZone" role="button"
+               aria-label="Upload or drop an image">
+            <input type="file" accept="image/*" id="fileInput"
+                   aria-label="Choose image file">
+            <div class="drop-icon" aria-hidden="true">📸</div>
+            <div class="drop-title">Drop an image or tap to upload</div>
+            <div class="drop-sub">Take a photo of any item — AI will identify it and find deals</div>
+          </div>
+
+          <div class="preview-area" id="previewArea" hidden>
+            <img class="preview-img" id="previewImg" src="" alt="Uploaded product preview">
+            <div class="preview-info">
+              <h4>Image ready</h4>
+              <p id="previewFilename">—</p>
+              <button class="analyze-btn" id="analyzeBtn">
+                ✨ Analyze &amp; Find Deals
+              </button>
+              <button class="clear-img-btn" id="clearImgBtn">✕ Clear image</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <div class="filters" role="group" aria-label="Filter deals">
+        <button class="filter-chip active" data-filter="all">All Stores</button>
+        <button class="filter-chip" data-filter="nearby">📍 Nearby</button>
+        <button class="filter-chip" data-filter="online">🌐 Online</button>
+        <button class="filter-chip" data-filter="today">⚡ Today Only</button>
+        <button class="filter-chip" data-filter="50off">50%+ Off</button>
+      </div>
+
+      <!-- Quick picks -->
+      <div class="quick-picks" aria-label="Popular searches">
+        <span class="quick-picks-label">Try:</span>
+        <button class="quick-pick" data-query="iPhone 15">📱 iPhone 15</button>
+        <button class="quick-pick" data-query="Coffee maker">☕ Coffee Maker</button>
+        <button class="quick-pick" data-query="Nike sneakers">👟 Nike Sneakers</button>
+        <button class="quick-pick" data-query="4K TV">📺 4K TV</button>
+        <button class="quick-pick" data-query="Laptop">💻 Laptop</button>
+      </div>
+    </section>
+
+    <!-- ── Results ──────────────────────────────────────────────── -->
+    <section class="results-section" id="resultsSection" aria-live="polite">
+
+      <!-- Loading state -->
+      <div class="loading-state" id="loadingState" hidden>
+        <div class="loader-ring" aria-hidden="true"></div>
+        <div class="loading-text" id="loadingText">Scanning stores…</div>
+        <div class="loading-sub" id="loadingSub">Comparing prices across 40+ retailers</div>
+      </div>
+
+      <!-- AI analysis card (image mode only) -->
+      <div class="ai-analysis" id="aiAnalysis" hidden>
+        <div class="ai-badge">⚡ AI IDENTIFIED</div>
+        <h3 id="aiTitle">—</h3>
+        <p id="aiDesc">—</p>
+        <div class="ai-tags" id="aiTags"></div>
+      </div>
+
+      <!-- Deal cards injected here by app.js -->
+      <div id="dealsContainer">
+        <div class="empty-state" id="emptyState">
+          <div class="empty-icon">🏷️</div>
+          <div class="empty-title">Search for an item above</div>
+          <div class="empty-sub">Or upload a photo — AI will figure out what it is and find you deals</div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="alert" aria-live="assertive">
+    <span id="toastMsg"></span>
+  </div>
+
+  <!--
+    Scripts loaded at end of body so the DOM is ready when they run.
+    upload.js handles file picker and drag-and-drop logic.
+    app.js handles everything else (search, rendering, filters).
+    upload.js is loaded first because app.js depends on functions it defines.
+  -->
+  <script src="/upload.js"></script>
+  <script src="/app.js"></script>
+
+</body>
+</html>
